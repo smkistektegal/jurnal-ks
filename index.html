@@ -605,11 +605,12 @@
       const bidangSelect = document.getElementById('jurnalBidang');
       container.innerHTML = '';
 
-      // Dropdown bidang mengikuti daftar unik kolom A pada MASTER_BIDANG.
+      // Bidang Kompetensi dan template berasal dari pasangan kolom A dan B MASTER_BIDANG.
       const selectedBidang = bidangSelect.value;
       const daftarBidang = [...new Set(
-        STATE.master.map(item => item.bidang).filter(Boolean)
+        STATE.master.map(item => String(item.bidang || '').trim()).filter(Boolean)
       )];
+
       if (daftarBidang.length) {
         bidangSelect.innerHTML = '';
         daftarBidang.forEach(bidang => {
@@ -623,19 +624,54 @@
         }
       }
 
-      STATE.master.forEach(item => {
-        if (!item.bidang || !item.template) return;
+      const validTemplates = STATE.master.filter(item =>
+        String(item.bidang || '').trim() && String(item.template || '').trim()
+      );
+      if (!validTemplates.length) return;
+
+      // Satu accordion pembungkus: daftar template tetap datar, tidak dikelompokkan per bidang.
+      const accordion = document.createElement('details');
+      accordion.className = 'rounded-xl border border-sky-200 bg-white overflow-hidden';
+
+      const header = document.createElement('summary');
+      header.className = 'flex items-center justify-between gap-3 px-3.5 py-3 cursor-pointer list-none bg-sky-50 hover:bg-sky-100 text-brand-700 font-semibold text-xs sm:text-sm';
+      header.style.listStyle = 'none';
+
+      const title = document.createElement('span');
+      title.textContent = 'Pilih Template Rutinitas Cepat';
+
+      const indicator = document.createElement('span');
+      indicator.className = 'shrink-0 text-brand-700 transition-transform';
+      indicator.textContent = '▾';
+
+      header.appendChild(title);
+      header.appendChild(indicator);
+      accordion.appendChild(header);
+
+      const list = document.createElement('div');
+      list.className = 'p-3 flex flex-col gap-2 border-t border-sky-100 bg-white';
+
+      validTemplates.forEach(item => {
+        const bidang = String(item.bidang).trim();
+        const template = String(item.template).trim();
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-brand-700 border border-sky-200 text-[11px] font-medium transition';
-        btn.textContent = `+ ${item.template}`;
+        btn.className = 'w-full text-left px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-sky-50 text-brand-700 border border-slate-200 hover:border-sky-300 text-xs sm:text-sm font-medium transition';
+        btn.textContent = `+ ${template}`;
         btn.onclick = () => {
-          bidangSelect.value = item.bidang;
-          document.getElementById('jurnalUraian').value = item.template;
+          bidangSelect.value = bidang;
+          document.getElementById('jurnalUraian').value = template;
           document.getElementById('jurnalJenis').value = 'Rutinitas Harian';
+          accordion.open = false;
         };
-        container.appendChild(btn);
+        list.appendChild(btn);
       });
+
+      accordion.appendChild(list);
+      accordion.addEventListener('toggle', () => {
+        indicator.style.transform = accordion.open ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+      container.appendChild(accordion);
     }
 
     function getBidangCounts() {
