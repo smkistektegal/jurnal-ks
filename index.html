@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SIMM Jurnal Kegiatan Kepala Sekolah — SMK ISTEK Tegal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%93%93%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,14 +24,16 @@
     };
   </script>
   <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; }
+      body { background: #ffffff !important; padding-bottom: 0 !important; }
       .print-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col pb-24">
 
   <!-- KONFIGURASI UTAMA -->
   <script>
@@ -47,7 +50,7 @@
     };
   </script>
 
-  <!-- TOP NAVBAR & MENU NAVIGASI RESPONSIF -->
+  <!-- TOP NAVBAR RINGKAS -->
   <header id="mainNavbar" class="hidden no-print bg-brand-900 text-white shadow-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -60,64 +63,29 @@
         </div>
       </div>
 
-      <!-- Menu Navigasi Desktop / Tablet -->
-      <nav aria-label="Menu Utama" class="hidden md:flex items-center gap-1.5">
-        <button id="navJurnalBtn" onclick="switchTab('jurnal')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-600 text-white transition">
-          Jurnal Harian
-        </button>
-        <button id="navRekapBtn" onclick="switchTab('rekap')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
-          Rekap Bulanan
-        </button>
-        <button id="navYayasanBtn" onclick="switchTab('yayasan')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition">
-          Persetujuan Yayasan
-        </button>
-      </nav>
-
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openSettingsModal()" title="Pengaturan Koneksi" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm">
+        <button onclick="openSettingsModal()" title="Pengaturan Endpoint" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm">
           ⚙️
         </button>
-        <button onclick="logout()" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
+        <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
           Keluar
-        </button>
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi"
-          class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-base leading-none">
-          ☰
-        </button>
-      </div>
-    </div>
-
-    <!-- Drawer Menu Mobile (< 768px) -->
-    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-white/10 bg-brand-800 px-4 py-3 space-y-1.5">
-      <button id="mNavJurnalBtn" onclick="switchTab('jurnal', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-brand-600 text-white">
-        Jurnal Harian & Rutinitas
-      </button>
-      <button id="mNavRekapBtn" onclick="switchTab('rekap', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10">
-        Rekap Bulanan & Pelaporan
-      </button>
-      <button id="mNavYayasanBtn" onclick="switchTab('yayasan', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10">
-        Persetujuan & Catatan Yayasan
-      </button>
-      <div class="pt-2 border-t border-white/10 flex justify-end">
-        <button onclick="logout()" class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
-          Keluar dari Sistem
         </button>
       </div>
     </div>
   </header>
 
   <!-- TOAST NOTIFIKASI -->
-  <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+  <div id="toastBox" class="no-print fixed top-20 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-  <!-- HALAMAN LOGIN BERSIH -->
+  <!-- HALAMAN LOGIN DENGAN LOGO IKON BUKU -->
   <main id="loginView" class="flex-1 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
       <div class="bg-brand-900 text-white p-6 text-center">
-        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-brand-600 flex items-center justify-center font-extrabold text-xl shadow-lg">
-          ISTEK
+        <div aria-hidden="true" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-brand-600 flex items-center justify-center text-3xl shadow-lg">
+          📓
         </div>
-        <h1 class="text-xl font-bold">SIMM Jurnal Kepala Sekolah</h1>
-        <p class="text-sm text-slate-300 mt-1">SMK ISTEK Tegal • TP 2026/2027</p>
+        <h1 class="text-xl font-bold">SIM JURNAL KEPALA SEKOLAH</h1>
+        <p class="text-sm text-slate-300 mt-1">SMK ISTEK Tegal</p>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 space-y-4">
@@ -139,21 +107,21 @@
 
         <div class="text-center pt-1">
           <button type="button" onclick="openSettingsModal()" class="text-xs text-slate-500 hover:text-brand-700 hover:underline">
-            Pengaturan Endpoint Layanan
+            @ SIM - Sistem Informasi & Monitoring
           </button>
         </div>
       </form>
     </div>
   </main>
 
-  <!-- DASHBOARD UTAMA -->
-  <main id="dashboardView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <!-- KONTEN UTAMA -->
+  <main id="dashboardView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- FILTER PERIODE & STATUS -->
-    <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <!-- HEADER PROFIL & FILTER PERIODE -->
+    <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
-          <h2 id="welcomeTitle" class="text-lg font-bold text-slate-900">Selamat Datang</h2>
+          <h2 id="welcomeTitle" class="text-base sm:text-lg font-bold text-slate-900">Selamat Datang</h2>
           <span id="periodeLockBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
             🔒 Periode Terkunci
           </span>
@@ -174,45 +142,99 @@
       </div>
     </section>
 
-    <!-- KARTU RINGKASAN METRIK -->
-    <section class="no-print grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-xs font-medium text-slate-500">Total Kegiatan Bulan Ini</div>
-        <div id="statTotalKegiatan" class="text-2xl font-bold text-slate-900 mt-1">0</div>
-        <div id="statPeriodeLabel" class="text-[11px] text-slate-400 mt-1">-</div>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-xs font-medium text-slate-500">Kegiatan Rutin / Harian</div>
-        <div id="statRutin" class="text-2xl font-bold text-brand-600 mt-1">0</div>
-        <div class="text-[11px] text-slate-400 mt-1">Termasuk supervisi & rapat</div>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-xs font-medium text-slate-500">Bidang Terbanyak</div>
-        <div id="statTopBidang" class="text-sm font-bold text-slate-900 mt-2 truncate">-</div>
-        <div class="text-[11px] text-slate-400 mt-1">Fokus kompetensi bulanan</div>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <div class="text-xs font-medium text-slate-500">Status Laporan Yayasan</div>
-        <div id="statStatusLaporan" class="mt-1.5">
-          <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Belum Dikirim</span>
+    <!-- ========================================================= -->
+    <!-- MENU 0: DASHBOARD PER ROLE                                -->
+    <!-- ========================================================= -->
+    <section id="tabDashboard" class="space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Total Kegiatan Bulan Ini</div>
+          <div id="statTotalKegiatan" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          <div id="statPeriodeLabel" class="text-[11px] text-slate-400 mt-1">-</div>
         </div>
-        <div id="statCatatanSingkat" class="text-[11px] text-slate-400 mt-1 truncate">-</div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Kegiatan Rutin / Supervisi</div>
+          <div id="statRutin" class="text-2xl font-bold text-brand-600 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Aktivitas terukur</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Bidang Dominan</div>
+          <div id="statTopBidang" class="text-sm font-bold text-slate-900 mt-2 truncate">-</div>
+          <div class="text-[11px] text-slate-400 mt-1">Fokus utama periode ini</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Status Persetujuan</div>
+          <div id="statStatusLaporan" class="mt-1.5">
+            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Belum Dikirim</span>
+          </div>
+          <div id="statCatatanSingkat" class="text-[11px] text-slate-400 mt-1 truncate">-</div>
+        </div>
+      </div>
+
+      <!-- Panel Dashboard Khusus Kepala Sekolah -->
+      <div id="roleDashKepsek" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Ringkasan Kinerja & Bidang Kepala Sekolah</h3>
+              <p class="text-xs text-slate-500">Pantau progres pencatatan harian sebelum pelaporan bulanan</p>
+            </div>
+            <button onclick="switchTab('jurnal')" class="no-print px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
+              + Input Kegiatan
+            </button>
+          </div>
+          <div id="dashKepsekBidang" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Panduan & Status Pelaporan Bulanan</h3>
+            <div id="dashKepsekStatusBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5"></div>
+          </div>
+          <div class="no-print grid grid-cols-2 gap-2.5">
+            <button onclick="switchTab('rekap')" class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-sky-100 text-brand-700 border border-sky-200 text-xs font-semibold">
+              Lihat Rekap Bulanan
+            </button>
+            <button onclick="switchTab('rekap')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              Lapor ke Yayasan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Dashboard Khusus Yayasan -->
+      <div id="roleDashYayasan" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Ringkasan Monitoring & Sebaran Kegiatan</h3>
+              <p class="text-xs text-slate-500">Gambaran aktivitas Kepala Sekolah SMK ISTEK Tegal pada periode terpilih</p>
+            </div>
+            <button onclick="switchTab('yayasan')" class="no-print px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold">
+              Panel Persetujuan
+            </button>
+          </div>
+          <div id="dashYayasanBidang" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Antrean Verifikasi & Catatan Yayasan</h3>
+          <div id="dashYayasanAntrean" class="space-y-2.5 text-xs"></div>
+        </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: JURNAL HARIAN & RUTINITAS (INPUT KEPALA SEKOLAH)  -->
+    <!-- MENU 1: JURNAL HARIAN & RUTINITAS (INPUT KEPALA SEKOLAH)  -->
     <!-- ========================================================= -->
-    <section id="tabJurnal" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <section id="tabJurnal" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
 
-      <!-- Form Input (Khusus KEPALA_SEKOLAH) -->
       <div id="jurnalFormCard" class="no-print lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 h-fit">
         <div class="flex items-center justify-between mb-3">
           <h3 id="formJurnalTitle" class="font-bold text-slate-900 text-sm sm:text-base">Input Kegiatan Harian / Rutinitas</h3>
           <button type="button" onclick="resetJurnalForm()" class="text-xs text-slate-500 hover:text-slate-800">Reset</button>
         </div>
 
-        <!-- Template Rutinitas Cepat -->
         <div class="mb-4">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Template Rutinitas Cepat</div>
           <div id="templateChips" class="flex flex-wrap gap-1.5"></div>
@@ -286,7 +308,6 @@
         </form>
       </div>
 
-      <!-- Daftar Kegiatan (Card di HP, Tabel di Tablet/Desktop) -->
       <div id="jurnalListCard" class="print-sheet lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
@@ -316,7 +337,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: REKAP BULANAN & PELAPORAN KE YAYASAN               -->
+    <!-- MENU 2: REKAP BULANAN & PELAPORAN KE YAYASAN               -->
     <!-- ========================================================= -->
     <section id="tabRekap" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -357,7 +378,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: PERSETUJUAN & CATATAN YAYASAN                      -->
+    <!-- MENU 3: PERSETUJUAN & CATATAN YAYASAN                      -->
     <!-- ========================================================= -->
     <section id="tabYayasan" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
@@ -370,6 +391,33 @@
     </section>
 
   </main>
+
+  <!-- BOTTOM ICON NAVIGATION BAR (IKON SESUAI NAMA MENU) -->
+  <nav id="bottomNavBar" aria-label="Navigasi Bawah"
+    class="hidden no-print fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+    <div class="max-w-3xl mx-auto px-2 py-1.5 flex items-center justify-around gap-1 overflow-x-auto no-scrollbar snap-x">
+      <button id="bNavDashboardBtn" onclick="switchTab('dashboard')"
+        class="b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-brand-700 bg-brand-50 transition">
+        <span class="text-lg leading-none">📊</span>
+        <span class="text-[11px] font-semibold mt-1">Dashboard</span>
+      </button>
+      <button id="bNavJurnalBtn" onclick="switchTab('jurnal')"
+        class="b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition">
+        <span class="text-lg leading-none">📝</span>
+        <span class="text-[11px] font-medium mt-1">Jurnal</span>
+      </button>
+      <button id="bNavRekapBtn" onclick="switchTab('rekap')"
+        class="b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition">
+        <span class="text-lg leading-none">📑</span>
+        <span class="text-[11px] font-medium mt-1">Rekap</span>
+      </button>
+      <button id="bNavYayasanBtn" onclick="switchTab('yayasan')"
+        class="b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition">
+        <span class="text-lg leading-none">✅</span>
+        <span class="text-[11px] font-medium mt-1">Yayasan</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- MODAL PENGATURAN ENDPOINT -->
   <div id="settingsModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
@@ -402,7 +450,7 @@
     let STATE = {
       session: null,
       periode: currentMonthStr,
-      activeTab: 'jurnal',
+      activeTab: 'dashboard',
       jurnal: [],
       laporan: [],
       master: [
@@ -416,9 +464,7 @@
 
     async function callApi(payload) {
       const gasUrl = (APP_CONFIG.GAS_URL || '').trim();
-      if (!gasUrl) {
-        throw new Error('URL endpoint belum dikonfigurasi.');
-      }
+      if (!gasUrl) throw new Error('URL endpoint belum dikonfigurasi.');
 
       const res = await fetch(gasUrl, {
         method: 'POST',
@@ -463,8 +509,8 @@
     function logout(silent = false) {
       STATE.session = null;
       sessionStorage.removeItem(APP_CONFIG.SESSION_KEY);
-      closeMobileMenu();
       document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('bottomNavBar').classList.add('hidden');
       document.getElementById('mainNavbar').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
       if (!silent) showToast('Anda telah keluar dari sistem.', 'info');
@@ -476,6 +522,7 @@
 
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('mainNavbar').classList.remove('hidden');
+      document.getElementById('bottomNavBar').classList.remove('hidden');
       document.getElementById('dashboardView').classList.remove('hidden');
 
       document.getElementById('navRoleBadge').textContent = isKS ? 'Kepala Sekolah' : 'Yayasan';
@@ -487,6 +534,9 @@
       document.getElementById('periodeFilter').value = STATE.periode;
       document.getElementById('jurnalTanggal').value = new Date().toISOString().slice(0, 10);
 
+      document.getElementById('roleDashKepsek').classList.toggle('hidden', !isKS);
+      document.getElementById('roleDashYayasan').classList.toggle('hidden', isKS);
+
       document.getElementById('jurnalFormCard').classList.toggle('hidden', !isKS);
       document.getElementById('jurnalListCard').className = isKS
         ? 'print-sheet lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5'
@@ -494,7 +544,7 @@
 
       document.getElementById('submitReportForm').closest('div').classList.toggle('hidden', !isKS);
 
-      switchTab(isKS ? 'jurnal' : 'yayasan');
+      switchTab('dashboard');
       refreshData(false);
     }
 
@@ -524,7 +574,7 @@
       STATE.laporan = data.laporan || [];
       if (data.master && data.master.length) STATE.master = data.master;
       renderTemplateChips();
-      renderStats();
+      renderStatsAndRoleDashboard();
       renderJurnalViews();
       renderRekapTab();
       renderYayasanTab();
@@ -553,13 +603,35 @@
       });
     }
 
-    function renderStats() {
+    function getBidangCounts() {
+      const counts = {};
+      STATE.master.forEach(m => { counts[m.bidang] = 0; });
+      STATE.jurnal.forEach(j => { counts[j.bidang] = (counts[j.bidang] || 0) + 1; });
+      return counts;
+    }
+
+    function renderBidangBarsHtml(counts, total) {
+      return Object.entries(counts).map(([bidang, count]) => {
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1 gap-2">
+              <span class="text-slate-700 truncate">${escapeHtml(bidang)}</span>
+              <span class="font-bold text-slate-900 shrink-0">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsAndRoleDashboard() {
       const total = STATE.jurnal.length;
       const rutin = STATE.jurnal.filter(j => String(j.jenis).toLowerCase().includes('rutin') || String(j.jenis).toLowerCase().includes('supervisi')).length;
-
-      const freq = {};
-      STATE.jurnal.forEach(j => { freq[j.bidang] = (freq[j.bidang] || 0) + 1; });
-      const topBidang = Object.entries(freq).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
+      const counts = getBidangCounts();
+      const topBidang = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
 
       const laporanPeriode = STATE.laporan.find(l => l.periode === STATE.periode);
       const isLocked = laporanPeriode && (laporanPeriode.status === 'DISETUJUI' || laporanPeriode.status === 'MENUNGGU PERSETUJUAN');
@@ -582,6 +654,32 @@
       document.getElementById('statPeriodeLabel').textContent = `Periode ${STATE.periode}`;
       document.getElementById('listPeriodeText').textContent = STATE.periode;
       document.getElementById('reportCountPreview').textContent = `${total} kegiatan`;
+
+      const barsHtml = renderBidangBarsHtml(counts, total || 1);
+
+      document.getElementById('dashKepsekBidang').innerHTML = barsHtml;
+      document.getElementById('dashKepsekStatusBox').innerHTML = `
+        <div><strong>Periode Aktif:</strong> ${escapeHtml(STATE.periode)}</div>
+        <div><strong>Kegiatan Tercatat:</strong> ${total} entri</div>
+        <div><strong>Status Yayasan:</strong> ${laporanPeriode ? escapeHtml(laporanPeriode.status) : 'BELUM DIKIRIM'}</div>
+        <div><strong>Catatan Terbaru:</strong> ${escapeHtml(laporanPeriode?.catatanYayasan || 'Belum ada catatan')}</div>
+      `;
+
+      document.getElementById('dashYayasanBidang').innerHTML = barsHtml;
+      const antreanEl = document.getElementById('dashYayasanAntrean');
+      if (!STATE.laporan.length) {
+        antreanEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 text-slate-500">Belum ada laporan bulanan yang dikirim Kepala Sekolah.</div>`;
+      } else {
+        antreanEl.innerHTML = STATE.laporan.slice(0, 4).map(l => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900">Periode ${escapeHtml(l.periode)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(l.catatanYayasan || l.ringkasan)}</div>
+            </div>
+            ${renderStatusBadge(l.status)}
+          </div>
+        `).join('');
+      }
     }
 
     function renderStatusBadge(status) {
@@ -659,26 +757,8 @@
     }
 
     function renderRekapTab() {
-      const container = document.getElementById('rekapBidangList');
-      const total = STATE.jurnal.length || 1;
-      const counts = {};
-      STATE.master.forEach(m => { counts[m.bidang] = 0; });
-      STATE.jurnal.forEach(j => { counts[j.bidang] = (counts[j.bidang] || 0) + 1; });
-
-      container.innerHTML = Object.entries(counts).map(([bidang, count]) => {
-        const pct = Math.round((count / total) * 100);
-        return `
-          <div>
-            <div class="flex justify-between text-xs font-medium mb-1 gap-2">
-              <span class="text-slate-700 truncate">${escapeHtml(bidang)}</span>
-              <span class="font-bold text-slate-900 shrink-0">${count} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-brand-600 rounded-full" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const counts = getBidangCounts();
+      document.getElementById('rekapBidangList').innerHTML = renderBidangBarsHtml(counts, STATE.jurnal.length || 1);
 
       const historyEl = document.getElementById('laporanHistoryList');
       if (!STATE.laporan.length) {
@@ -805,6 +885,7 @@
       document.getElementById('jurnalHasil').value = item.hasil;
       document.getElementById('jurnalBukti').value = item.bukti || '';
       document.getElementById('formJurnalTitle').textContent = 'Edit Kegiatan Jurnal';
+      switchTab('jurnal');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -872,35 +953,28 @@
       refreshData(true);
     }
 
-    function switchTab(tabName, closeDrawer = false) {
+    function switchTab(tabName) {
       STATE.activeTab = tabName;
-      ['jurnal', 'rekap', 'yayasan'].forEach(t => {
+      ['dashboard', 'jurnal', 'rekap', 'yayasan'].forEach(t => {
         const cap = capitalize(t);
-        document.getElementById(`tab${cap}`).classList.toggle('hidden', t !== tabName);
-
-        const dBtn = document.getElementById(`nav${cap}Btn`);
-        if (dBtn) {
-          dBtn.className = t === tabName
-            ? 'nav-link px-3.5 py-2 rounded-lg text-xs font-semibold bg-brand-600 text-white transition'
-            : 'nav-link px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-white/10 transition';
+        const sec = document.getElementById(`tab${cap}`);
+        if (t === 'jurnal') {
+          sec.classList.toggle('hidden', t !== tabName);
+          sec.classList.toggle('grid', t === tabName);
+        } else {
+          sec.classList.toggle('hidden', t !== tabName);
         }
 
-        const mBtn = document.getElementById(`mNav${cap}Btn`);
-        if (mBtn) {
-          mBtn.className = t === tabName
-            ? 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-brand-600 text-white'
-            : 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/10';
+        const btn = document.getElementById(`bNav${cap}Btn`);
+        if (btn) {
+          btn.className = t === tabName
+            ? 'b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-brand-700 bg-brand-50 transition'
+            : 'b-nav-btn snap-center shrink-0 flex flex-col items-center justify-center min-w-[76px] px-3 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition';
+          const labelSpan = btn.querySelector('span:last-child');
+          if (labelSpan) labelSpan.className = t === tabName ? 'text-[11px] font-semibold mt-1' : 'text-[11px] font-medium mt-1';
         }
       });
-      if (closeDrawer) closeMobileMenu();
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobileNavDrawer').classList.toggle('hidden');
-    }
-
-    function closeMobileMenu() {
-      document.getElementById('mobileNavDrawer').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openSettingsModal() {
