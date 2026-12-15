@@ -64,7 +64,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="openSettingsModal()" title="Pengaturan Endpoint" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm">
+        <button id="btnSettingsNav" onclick="openSettingsModal()" title="Pengaturan Endpoint" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm">
           ⚙️
         </button>
         <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium transition">
@@ -84,8 +84,8 @@
         <div aria-hidden="true" class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-brand-600 flex items-center justify-center text-3xl shadow-lg">
           📓
         </div>
-        <h1 class="text-xl font-bold">SIM JURNAL KEPALA SEKOLAH</h1>
-        <p class="text-sm text-slate-300 mt-1">SMK ISTEK Tegal</p>
+        <h1 class="text-xl font-bold">SIMM Jurnal Kepala Sekolah</h1>
+        <p class="text-sm text-slate-300 mt-1">SMK ISTEK Tegal • TP 2026/2027</p>
       </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 space-y-4">
@@ -107,7 +107,7 @@
 
         <div class="text-center pt-1">
           <button type="button" onclick="openSettingsModal()" class="text-xs text-slate-500 hover:text-brand-700 hover:underline">
-            @ SIM - Sistem Informasi & Monitoring
+            Pengaturan Endpoint Layanan
           </button>
         </div>
       </form>
@@ -509,6 +509,7 @@
     function logout(silent = false) {
       STATE.session = null;
       sessionStorage.removeItem(APP_CONFIG.SESSION_KEY);
+      closeSettingsModal();
       document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('bottomNavBar').classList.add('hidden');
       document.getElementById('mainNavbar').classList.add('hidden');
@@ -524,6 +525,10 @@
       document.getElementById('mainNavbar').classList.remove('hidden');
       document.getElementById('bottomNavBar').classList.remove('hidden');
       document.getElementById('dashboardView').classList.remove('hidden');
+
+      const settingsBtn = document.getElementById('btnSettingsNav');
+      if (settingsBtn) settingsBtn.classList.toggle('hidden', !isKS);
+      if (!isKS) closeSettingsModal();
 
       document.getElementById('navRoleBadge').textContent = isKS ? 'Kepala Sekolah' : 'Yayasan';
       document.getElementById('welcomeTitle').textContent = user.nama;
@@ -978,6 +983,7 @@
     }
 
     function openSettingsModal() {
+      if (STATE.session && STATE.session.user?.role !== 'KEPALA_SEKOLAH') return;
       document.getElementById('gasUrlInput').value = APP_CONFIG.GAS_URL || '';
       document.getElementById('settingsModal').classList.remove('hidden');
     }
@@ -987,6 +993,7 @@
     }
 
     function saveGasUrl() {
+      if (STATE.session && STATE.session.user?.role !== 'KEPALA_SEKOLAH') return;
       const val = document.getElementById('gasUrlInput').value.trim();
       APP_CONFIG.GAS_URL = val;
       localStorage.setItem('ISTEK_GAS_URL', val);
@@ -996,6 +1003,7 @@
     }
 
     function resetDefaultGasUrl() {
+      if (STATE.session && STATE.session.user?.role !== 'KEPALA_SEKOLAH') return;
       localStorage.removeItem('ISTEK_GAS_URL');
       APP_CONFIG.GAS_URL = DEFAULT_GAS_URL;
       document.getElementById('gasUrlInput').value = DEFAULT_GAS_URL;
