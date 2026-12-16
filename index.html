@@ -160,7 +160,7 @@
     <!-- MENU 0: DASHBOARD PER ROLE                                -->
     <!-- ========================================================= -->
     <section id="tabDashboard" class="space-y-5">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div id="dashboardStatsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
           <div class="text-xs font-medium text-slate-500">Total Kegiatan Bulan Ini</div>
           <div id="statTotalKegiatan" class="text-2xl font-bold text-slate-900 mt-1">0</div>
@@ -521,6 +521,15 @@
     function enterDashboard() {
       const { user } = STATE.session;
       const isKS = user.role === 'KEPALA_SEKOLAH';
+
+      // Kartu statistik: khusus role Yayasan menjadi 1 kolom pada layar HP.
+      // Tampilan Kepala Sekolah dan breakpoint tablet/desktop tetap dipertahankan.
+      const statsGrid = document.getElementById('dashboardStatsGrid');
+      if (statsGrid) {
+        statsGrid.className = isKS
+          ? 'grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4'
+          : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4';
+      }
 
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('mainNavbar').classList.remove('hidden');
