@@ -36,7 +36,7 @@
   <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col pb-24">
     <!-- KONFIGURASI UTAMA -->
     <script>
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwib1cQTbGrrHBHpVBU-VYh_DK4MGVsczySJUlWfZ3wpXnEPDFZ0Gva0iT-9jXt1G7V/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxcm7imP-DJX_X2CVIKYHve8MymP9QC2NV2ESpLa4LowysINO8JaWweLUJCZCy_fJZk/exec';
     const savedCustomGasUrl = localStorage.getItem('ISTEK_GAS_URL');
 
     const APP_CONFIG = {
@@ -625,9 +625,27 @@
         }
       }
 
-      const validTemplates = STATE.master.filter(item =>
-        String(item.bidang || '').trim() && String(item.template || '').trim()
-      );
+      // Hilangkan duplikasi hanya jika Jenis + Bidang + Template sama persis.
+      // Jika salah satu berbeda, pilihan tetap ditampilkan sebagai template terpisah.
+      const templateMap = new Map();
+      STATE.master.forEach(item => {
+        const jenis = String(item.jenis || '').trim();
+        const bidang = String(item.bidang || '').trim();
+        const template = String(item.template || '').trim();
+        if (!bidang || !template) return;
+
+        const key = JSON.stringify([jenis, bidang, template]);
+        if (!templateMap.has(key)) {
+          templateMap.set(key, {
+            ...item,
+            jenis,
+            bidang,
+            template,
+            output: String(item.output || '').trim()
+          });
+        }
+      });
+      const validTemplates = [...templateMap.values()];
       if (!validTemplates.length) return;
 
       // Satu accordion pembungkus: daftar template tetap datar, tidak dikelompokkan per bidang.
@@ -653,8 +671,8 @@
       list.className = 'p-3 flex flex-col gap-2 border-t border-sky-100 bg-white';
 
       validTemplates.forEach(item => {
-        const bidang = String(item.bidang).trim();
-        const template = String(item.template).trim();
+        const bidang = item.bidang;
+        const template = item.template;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'w-full text-left px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-sky-50 text-brand-700 border border-slate-200 hover:border-sky-300 text-xs sm:text-sm font-medium transition';
