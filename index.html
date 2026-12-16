@@ -273,11 +273,12 @@
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Kegiatan</label>
               <select id="jurnalJenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-                <option value="Rutinitas Harian">Rutinitas Harian</option>
-                <option value="Supervisi Akademik">Supervisi Akademik</option>
+                <option value="Rutinitas & Operasional">Rutinitas & Operasional</option>
+                <option value="Monitoring & Evaluasi">Monitoring & Evaluasi</option>
+                <option value="Supervisi & Pembinaan">Supervisi & Pembinaan</option>
                 <option value="Rapat & Koordinasi">Rapat & Koordinasi</option>
-                <option value="Kemitraan DUDI / PKL">Kemitraan DUDI / PKL</option>
-                <option value="Insidental / Khusus">Insidental / Khusus</option>
+                <option value="Kemitraan & Kehumasan">Kemitraan & Kehumasan</option>
+                <option value="Penugasan Khusus / Insidental">Penugasan Khusus / Insidental</option>
               </select>
             </div>
             <div>
@@ -293,13 +294,13 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Uraian Kegiatan</label>
-            <textarea id="jurnalUraian" rows="3" required placeholder="Jelaskan aktivitas, pihak terlibat, dan fokus kegiatan..."
+            <textarea id="jurnalUraian" rows="3" required placeholder="Panduan uraian terisi dari template dan dapat diedit sesuai kegiatan sebenarnya..."
               class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
             </textarea>
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Hasil / Output / Tindak Lanjut</label>
-            <input id="jurnalHasil" type="text" required placeholder="Contoh: Notulen rapat tersusun, 4 kelas tersupervisi"
+            <input id="jurnalHasil" type="text" required placeholder="Panduan hasil / output terisi dari template dan dapat diedit sesuai hasil sebenarnya"
             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
@@ -456,11 +457,9 @@
       jurnal: [],
       laporan: [],
       master: [
-        { bidang: 'Manajerial & Tata Kelola', template: 'Apel Pagi & Briefing Manajemen' },
-        { bidang: 'Supervisi Akademik & Guru', template: 'Supervisi KBM & Perangkat Ajar' },
-        { bidang: 'Kewirausahaan & Hubungan DUDI', template: 'Koordinasi DUDI & Monitoring PKL' },
-        { bidang: 'Kesiswaan & Pengembangan Karakter', template: 'Pembinaan Karakter & Kedisiplinan' },
-        { bidang: 'Sarana Prasarana & Keuangan', template: 'Cek Bengkel Praktik & RKAS' }
+        { jenis: 'Rutinitas & Operasional', bidang: 'Manajerial & Tata Kelola Sekolah', template: 'Apel pagi dan briefing manajemen sekolah', output: 'Tersampaikannya arahan kerja dan pembagian tugas harian.' },
+        { jenis: 'Supervisi & Pembinaan', bidang: 'Kurikulum & Pembelajaran', template: 'Melaksanakan supervisi kegiatan belajar mengajar di kelas', output: 'Tersusunnya catatan hasil supervisi dan rekomendasi perbaikan pembelajaran.' },
+        { jenis: 'Kemitraan & Kehumasan', bidang: 'Hubungan Industri, PKL & Penyaluran Lulusan', template: 'Melakukan koordinasi dengan mitra industri terkait pelaksanaan PKL', output: 'Tersusunnya hasil koordinasi dan tindak lanjut bersama mitra industri.' }
       ]
     };
 
@@ -582,8 +581,10 @@
       if (Array.isArray(data.master) && data.master.length) {
         STATE.master = data.master
           .map(item => ({
+            jenis: String(item.jenis ?? item.JENIS_KEGIATAN ?? '').trim(),
             bidang: String(item.bidang ?? item.BIDANG_KOMPETENSI ?? '').trim(),
-            template: String(item.template ?? item.TEMPLATE_RUTINITAS ?? '').trim()
+            template: String(item.template ?? item.TEMPLATE_RUTINITAS ?? '').trim(),
+            output: String(item.output ?? item.contohOutput ?? item.CONTOH_OUTPUT ?? '').trim()
           }))
           .filter(item => item.bidang && item.template);
       }
@@ -605,7 +606,7 @@
       const bidangSelect = document.getElementById('jurnalBidang');
       container.innerHTML = '';
 
-      // Bidang Kompetensi dan template berasal dari pasangan kolom A dan B MASTER_BIDANG.
+      // Skema MASTER_BIDANG A-D: Jenis Kegiatan, Bidang Kompetensi, Template Rutinitas, Contoh Output.
       const selectedBidang = bidangSelect.value;
       const daftarBidang = [...new Set(
         STATE.master.map(item => String(item.bidang || '').trim()).filter(Boolean)
@@ -661,7 +662,9 @@
         btn.onclick = () => {
           bidangSelect.value = bidang;
           document.getElementById('jurnalUraian').value = template;
-          document.getElementById('jurnalJenis').value = 'Rutinitas Harian';
+          if (item.jenis) document.getElementById('jurnalJenis').value = item.jenis;
+          // Contoh output hanya panduan awal; pengguna tetap bebas mengeditnya.
+          document.getElementById('jurnalHasil').value = item.output || '';
           accordion.open = false;
         };
         list.appendChild(btn);
